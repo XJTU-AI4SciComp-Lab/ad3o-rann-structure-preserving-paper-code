@@ -3,6 +3,9 @@ channels:
   - conda-forge
 dependencies:
   - python=3.12
+  - numpy
+  - scipy
+  - matplotlib
+  - pillow
+  - pytorch
   - pip
-  - pip:
-      - -r requirements.txt
