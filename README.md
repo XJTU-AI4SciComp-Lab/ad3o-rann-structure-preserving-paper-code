@@ -148,7 +148,6 @@ The full sweeps can take hours and require substantial memory. The paper reports
 - `results/` stores CSV tables and reusable numerical harmonic bases.
 - `figures/` stores the generated field plots.
 - `tests/` contains CPU regression tests.
-- `docs/` contains the reproduction guide.
 
 ## Data
 
