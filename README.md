@@ -1,26 +1,31 @@
-# Paper Code Template
+# Cohomology-Aware Randomized Trial Spaces Paper Code
 
-This repository provides a standard template for paper-related code developed by the XJTU AI for Scientific Computing Lab.
+<!-- Add the Zenodo badge here after the first public release. -->
 
-It is intended for randomized neural networks, local randomized neural networks, adaptive and growing randomized neural networks, operator learning models, and structure-preserving AI methods for scientific computing.
+This repository contains the paper code for **Cohomology-Aware Randomized Trial Spaces for Structure-Preserving PDE Approximation**.
+
+It provides six numerical experiments on the role of harmonic components in structure-preserving PDE approximation using randomized neural networks (RaNNs).
 
 ## Paper Information
 
-- Paper title:
-- Authors:
+- Title — Cohomology-Aware Randomized Trial Spaces for Structure-Preserving PDE Approximation
+- Authors — Haixin Wang and Fei Wang
+- Affiliation — Xi'an Jiaotong University
+- Publication status — Manuscript
+
+<!--
 - Journal / preprint:
 - DOI / arXiv:
 - Corresponding author:
 - Code maintainer:
 - Repository:
+- Zenodo DOI:
+- Release date:
+-->
 
 ## Method Summary
 
-Briefly describe the method used in this paper.
-
-Example:
-
-This repository implements a randomized neural network method for solving differential equations. The hidden-layer parameters are randomly generated and fixed, while the output-layer coefficients are computed from a least-squares system.
+A trial space can satisfy a local divergence or curl constraint and still miss fields with nonzero circulation or flux. The experiments compare direct and structure-preserving approximations and examine how adding harmonic fields changes the error. The solvers adapt the scales of randomized features and fit their coefficients by linear least squares. The Stokes example uses a weak formulation. The other five examples use strong-form collocation.
 
 ## Repository Structure
 
@@ -31,9 +36,26 @@ This repository implements a randomized neural network method for solving differ
 ├── CITATION.cff
 ├── requirements.txt
 ├── environment.yml
+├── config/
 ├── src/
+│   └── methods/
+│       ├── ad/
+│       ├── adsp/
+│       └── ad3o/
 ├── examples/
+│   ├── annulus_hodge/
+│   ├── oseen_two_hole/
+│   ├── two_wire/
+│   ├── stokes_disk/
+│   ├── periodic_brinkman/
+│   └── mhd_shell/
 ├── experiments/
+│   ├── annulus_hodge/
+│   ├── oseen_two_hole/
+│   ├── two_wire/
+│   ├── stokes_disk/
+│   ├── periodic_brinkman/
+│   └── mhd_shell/
 ├── data/
 ├── results/
 ├── figures/
@@ -43,75 +65,117 @@ This repository implements a randomized neural network method for solving differ
 
 ## Installation
 
-Create a conda environment:
+Create the Conda environment from the repository root.
 
 ```bash
 conda env create -f environment.yml
-conda activate rann-paper-code
+conda activate cohomology-rann-paper-code
 ```
 
-Or install dependencies with pip:
+Alternatively, install the dependencies with pip in a Python 3.11 or 3.12 environment.
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
+
+PyTorch is required. The commands below use the CPU for Stokes and the first visible GPU for the other cases. For CPU-only runs, replace `--device cuda:0` with `--device cpu`. For GPU runs, use a CUDA-enabled PyTorch build compatible with your driver.
 
 ## Quick Start
 
-Run a minimal example:
+Run a small Stokes example from the repository root. The solver prints the velocity and pressure errors.
 
 ```bash
-python examples/run_demo.py
+python -m examples.stokes_disk.run --config config/stokes_disk.json --device cpu --method AD3O-RaNN --m-u 40 --m-p 20 --seed 2026 --no-plot
+```
+
+The other five examples have the following entry points.
+
+```bash
+python -m examples.annulus_hodge.run --config config/annulus_hodge.json --device cuda:0 --no-plot
+python -m examples.oseen_two_hole.run --config config/oseen_two_hole.json --device cuda:0 --no-plot
+python -m examples.two_wire.run --config config/two_wire.json --device cuda:0 --no-plot
+python -m examples.periodic_brinkman.run --config config/periodic_brinkman.json --device cuda:0 --no-plot
+python -m examples.mhd_shell.run --config config/mhd_shell.json --device cuda:0 --no-plot
+```
+
+Run the regression tests with
+
+```bash
+python -m unittest discover -s tests -v
 ```
 
 ## Reproduce Results
 
-Use scripts in `experiments/` to reproduce figures and tables in the paper.
+Run the commands from the repository root. The six lines in each block correspond to Tables 1–6 and Figures 1–6 in paper order. Append `--dry-run` to preview the settings without solving.
+
+### Tables
 
 ```bash
-python experiments/reproduce_table1.py
-python experiments/reproduce_figure1.py
+python -m experiments.annulus_hodge.reproduce_table --device cuda:0 --no-plot
+python -m experiments.oseen_two_hole.reproduce_table --device cuda:0 --no-plot
+python -m experiments.two_wire.reproduce_table --device cuda:0 --no-plot
+python -m experiments.stokes_disk.reproduce_table --device cpu --no-plot
+python -m experiments.periodic_brinkman.reproduce_table --device cuda:0 --no-plot
+python -m experiments.mhd_shell.reproduce_table --device cuda:0 --no-plot
 ```
+
+Each table script uses seeds 2026–2030 and replaces the two CSV files for its case, even for a filtered run. Save previous results separately.
+
+### Figures
+
+The figure scripts solve the selected cases at seed 2026. They require no table CSVs.
+
+```bash
+python -m experiments.annulus_hodge.reproduce_fig --device cuda:0
+python -m experiments.oseen_two_hole.reproduce_fig --device cuda:0
+python -m experiments.two_wire.reproduce_fig --device cuda:0
+python -m experiments.stokes_disk.reproduce_fig --device cpu
+python -m experiments.periodic_brinkman.reproduce_fig --device cuda:0
+python -m experiments.mhd_shell.reproduce_fig --device cuda:0 --variable B
+```
+
+The full sweeps can take hours and require substantial memory. The paper reports two Intel Xeon Gold 6530 CPUs and an NVIDIA GeForce RTX 5090 GPU. See [`docs/reproduction.md`](docs/reproduction.md) for the software versions, table and figure settings, and output conventions.
 
 ## Folder Description
 
-- `src/`: source code for the proposed method.
-- `examples/`: simple runnable examples.
-- `experiments/`: scripts for reproducing paper figures and tables.
-- `data/`: small datasets or instructions for obtaining data.
-- `results/`: generated numerical results.
-- `figures/`: generated figures or plotting scripts.
-- `tests/`: basic tests for important modules.
-- `docs/`: additional documentation.
+- `src/` provides shared sampling, linear solvers, error evaluation and plotting.
+- `src/methods/ad/` implements direct randomized features.
+- `src/methods/adsp/` implements structure-preserving features.
+- `src/methods/ad3o/` provides lifting, harmonic and field construction routines.
+- `examples/` contains the six problem definitions, solvers and single-run scripts.
+- `experiments/` contains the table and figure scripts.
+- `config/` stores the sampling rules, widths, seeds and solver settings.
+- `data/` describes how the examples generate their inputs.
+- `results/` stores CSV tables and reusable numerical harmonic bases.
+- `figures/` stores the generated field plots.
+- `tests/` contains CPU regression tests.
+- `docs/` contains the reproduction guide.
 
 ## Data
 
-Small datasets may be included in `data/`.
-
-Large datasets should not be committed directly to this repository. Instead, provide download links, data-generation scripts, or instructions in `data/README.md`.
+No external dataset is required. The examples generate their inputs from the problem definitions and sampling rules in `examples/`, `src/` and `config/`.
 
 ## Results
 
-Generated results should be saved in `results/`.
-
-Large result files should not be committed unless they are necessary for reproducing the paper.
+Table scripts write seed-level results and summary CSVs to [`results/`](results/README.md). Figure scripts write PNG files to [`figures/`](figures/README.md).
 
 ## Citation
 
-If you use this code, please cite the corresponding paper:
+If you use this code, please cite the manuscript and identify the software version you used.
 
 ```bibtex
-@article{paper_key,
-  title   = {},
-  author  = {},
-  journal = {},
-  year    = {}
+@unpublished{wang_cohomology_rann,
+  title  = {Cohomology-Aware Randomized Trial Spaces for Structure-Preserving {PDE} Approximation},
+  author = {Wang, Haixin and Wang, Fei},
+  note   = {Manuscript, Xi'an Jiaotong University}
 }
 ```
 
+Machine-readable citation metadata are provided in [`CITATION.cff`](CITATION.cff).
+
 ## License
 
-Please see `LICENSE`.
+This project uses the BSD 3-Clause License. See [`LICENSE`](LICENSE).
 
 ## Contact
 
