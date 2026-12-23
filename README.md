@@ -134,8 +134,7 @@ python -m experiments.periodic_brinkman.reproduce_fig --device cuda:0
 python -m experiments.mhd_shell.reproduce_fig --device cuda:0 --variable B
 ```
 
-The full sweeps can take hours and require substantial memory. The paper reports two Intel Xeon Gold 6530 CPUs and an NVIDIA GeForce RTX 5090 GPU. See [`docs/reproduction.md`](docs/reproduction.md) for the software versions, table and figure settings, and output conventions.
-
+The full sweeps can take hours and require substantial memory. The paper reports two Intel Xeon Gold 6530 CPUs and an NVIDIA GeForce RTX 5090 GPU.
 ## Folder Description
 
 - `src/` provides shared sampling, linear solvers, error evaluation and plotting.
