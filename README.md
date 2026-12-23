@@ -12,6 +12,7 @@ It provides six numerical experiments on the role of harmonic components in stru
 - Authors — Haixin Wang and Fei Wang
 - Affiliation — Xi'an Jiaotong University
 - Publication status — Manuscript
+- Repository: https://github.com/XJTU-AI4SciComp-Lab/ad3o-rann-structure-preserving-paper-code
 
 <!--
 - Journal / preprint:
