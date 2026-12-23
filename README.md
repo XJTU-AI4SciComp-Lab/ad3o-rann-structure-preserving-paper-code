@@ -19,7 +19,6 @@ It provides six numerical experiments on the role of harmonic components in stru
 - DOI / arXiv:
 - Corresponding author:
 - Code maintainer:
-- Repository:
 - Zenodo DOI:
 - Release date:
 -->
@@ -70,7 +69,7 @@ Create the Conda environment from the repository root.
 
 ```bash
 conda env create -f environment.yml
-conda activate cohomology-rann-paper-code
+conda activate ad3o-rann-structure-preserving-paper-code
 ```
 
 Alternatively, install the dependencies with pip in a Python 3.11 or 3.12 environment.
