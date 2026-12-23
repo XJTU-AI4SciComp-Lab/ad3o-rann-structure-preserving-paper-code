@@ -1,10 +1,29 @@
 cff-version: 1.2.0
-message: "If you use this code, please cite the corresponding paper."
-title: "Paper Code Template"
+message: "Please cite the accompanying manuscript and the version of the software you used."
+title: "AD3O-RaNN for Structure-Preserving PDE Approximation — Paper Code"
+type: software
 authors:
   - family-names: Wang
-    given-names: Fei
+    given-names: Haixin
     affiliation: "School of Mathematics and Statistics, Xi'an Jiaotong University"
-repository-code: "https://github.com/XJTU-AI4SciComp-Lab/rann-paper-code-template"
-license: "BSD-3-Clause"
-date-released: "2026-07-03"
+    email: "wanghaixin@stu.xjtu.edu.cn"
+  - family-names: Wang
+    given-names: Fei
+    affiliation: "School of Mathematics and Statistics and State Key Laboratory of Multiphase Flow in Power Engineering, Xi'an Jiaotong University"
+    email: "feiwang.xjtu@xjtu.edu.cn"
+license: BSD-3-Clause
+version: "1.0.0"
+repository-code: "https://github.com/XJTU-AI4SciComp-Lab/ad3o-rann-structure-preserving-paper-code"
+# date-released:
+# doi:  (Zenodo version DOI)
+preferred-citation:
+  type: unpublished
+  title: "Cohomology-Aware Randomized Trial Spaces for Structure-Preserving PDE Approximation"
+  authors:
+    - family-names: Wang
+      given-names: Haixin
+    - family-names: Wang
+      given-names: Fei
+  notes: "Manuscript, Xi'an Jiaotong University."
+  # url:
+  # doi:  (paper DOI)
