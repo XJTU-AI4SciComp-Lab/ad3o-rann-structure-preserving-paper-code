@@ -1,0 +1,56 @@
+{
+  "methods": ["AD-RaNN", "ADSP-RaNN", "AD3O-RaNN", "AD3O-RaNN-phi", "AD3O-RaNN-u"],
+  "example": {
+    "methods": ["AD3O-RaNN-phi"],
+    "m_u": 1000,
+    "m_p": 1000,
+    "seed": 1
+  },
+  "reprodece_table": {
+    "pairs": [[500, 500], [1000, 1000], [1500, 1500], [2000, 2000]],
+    "seeds": "2026-2030"
+  },
+  "reprodece_fig": {
+    "method": "AD3O-RaNN",
+    "seed": 2026,
+    "m": 1000,
+    "m_p": 1000
+  },
+  "problem": {
+    "alpha": 1,
+    "nu": 0.01
+  },
+  "features": {
+    "overlap": 0.1
+  },
+  "sampling": {
+    "interior": 3600
+  },
+  "adapt": {
+    "r_init": [1, 2.5],
+    "steps": 4,
+    "lr": 0.05,
+    "ridge": 1e-07
+  },
+  "weights": {
+    "divergence": 10
+  },
+  "linear": {
+    "adapt_backend": "scipy",
+    "final_backend": "scipy",
+    "rcond": 1e-12
+  },
+  "quadrature": {
+    "error_order": 80,
+    "pressure_order": 80,
+    "boundary_order": 120
+  },
+  "performance": {
+    "device": "cuda:1",
+    "torch_threads": 1
+  },
+  "visualization": {
+    "enabled": true,
+    "grid_size": 101
+  }
+}

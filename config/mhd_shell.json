@@ -1,0 +1,76 @@
+{
+  "problem": {
+    "r_inner": 0.45,
+    "r_outer": 1.0,
+    "length": 1.2,
+    "nu": 0.1,
+    "eta": 0.1,
+    "beta": 0.5,
+    "a": [0.5773502691896258, 0.5773502691896258, 0.5773502691896258]
+  },
+  "sampling": {
+    "interior": 2100,
+    "boundary_per_piece": 600
+  },
+  "weights": {
+    "pde": 1,
+    "divergence": 1,
+    "normal": 1,
+    "flux": 400,
+    "div": 1,
+    "curl_trace": 1
+  },
+  "rcond": 1e-11,
+  "quadrature": {
+    "volume": [12, 24, 12],
+    "boundary": [24, 12, 12],
+    "flux": [24, 24]
+  },
+  "device": "cuda:1",
+  "methods": ["AD-RaNN", "ADSP-RaNN", "AD3O-RaNN"],
+  "linear": {
+    "adapt_backend": "scipy",
+    "final_backend": "scipy"
+  },
+  "reproduce_table": {
+    "seeds": "2026-2030",
+    "pairs": [[400, 400, 400], [800, 800, 800], [1200, 1200, 1200], [1600, 1600, 1600]]
+  },
+  "example": {
+    "methods": ["AD3O-RaNN"],
+    "m_u": 400,
+    "m_B": 400,
+    "m_p": 400,
+    "seed": 2026
+  },
+  "features": {
+    "u_r_init": [7.5, 1, 1],
+    "B_r_init": [5, 2, 1],
+    "p_r_init": [5.5, 0.5, 1]
+  },
+  "adapt": {
+    "steps": 4,
+    "lr": 0.05,
+    "ridge": 1e-8
+  },
+  "performance": {
+    "torch_threads": 1
+  },
+  "chunking": {
+    "assembly_chunk_size": 512,
+    "eval_chunk_size": 512
+  },
+  "visualization": {
+    "enabled": true,
+    "grid_size": 201,
+    "dpi": 220,
+    "z_slice": 0.6
+  },
+  "reproduce_fig": {
+    "method": "AD3O-RaNN",
+    "seed": 2026,
+    "m_u": 800,
+    "m_B": 800,
+    "m_p": 800
+  }
+}

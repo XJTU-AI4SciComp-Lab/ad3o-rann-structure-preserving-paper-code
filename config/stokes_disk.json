@@ -1,0 +1,65 @@
+{
+  "methods": ["AD-RaNN", "AD3O-RaNN"],
+  "example": {
+    "m_u": 100,
+    "m_p": 100,
+    "seed": 2026
+  },
+  "reprodece_table": {
+    "pairs": [[40, 20], [80, 40], [120, 60], [160, 80]],
+    "seeds": "2026-2030"
+  },
+  "reprodece_fig": {
+    "method": "AD3O-RaNN",
+    "seed": 2026,
+    "m_u": 80,
+    "m_p": 40
+  },
+  "problem": {
+    "nu": 0.01,
+    "truth_r0": 1,
+    "truth_param_order": 12
+  },
+  "adapt": {
+    "r_init": [8.5, 8.5],
+    "r_min": [1, 1],
+    "r_max": [32, 32],
+    "steps": 4,
+    "lr": 0.03,
+    "ridge": 1e-10
+  },
+  "pressure": {
+    "r_init": [1, 1],
+    "r_min": [1, 1],
+    "r_max": [32, 32],
+    "steps": 4,
+    "lr": 0.03,
+    "ridge": 1e-10
+  },
+  "linear": {
+    "adapt_backend": "scipy",
+    "final_backend": "scipy",
+    "rcond": 1e-12
+  },
+  "quadrature": {
+    "train_radial": 24,
+    "train_angular": 72,
+    "error_radial": 32,
+    "error_angular": 96,
+    "boundary_angular": 96
+  },
+  "performance": {
+    "device": "cpu",
+    "torch_threads": 1
+  },
+  "chunking": {
+    "eval_chunk_size": 2048,
+    "truth_chunk_size": 512
+  },
+  "visualization": {
+    "enabled": true,
+    "grid_size": 161,
+    "cmap": "coolwarm",
+    "title": "Stokes disk: exact / numerical / absolute error"
+  }
+}

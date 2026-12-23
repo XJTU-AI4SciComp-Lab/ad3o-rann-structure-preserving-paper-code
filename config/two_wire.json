@@ -1,0 +1,78 @@
+{
+  "methods": ["AD-RaNN", "ADSP-RaNN", "AD3O-RaNN-tanh", "AD3O-RaNN-log", "AD3O-combine"],
+  "example": {
+    "methods": ["AD3O-RaNN-log"],
+    "seed": 1,
+    "m_u": [2000, 0]
+  },
+  "reprodece_table": {
+    "seeds": "2026-2030",
+    "pairs": [[100, 0], [500, 0], [1000, 0], [2000, 0], [2500, 0]]
+  },
+  "reprodece_fig": {
+    "method": "AD3O-RaNN-log",
+    "seed": 2026,
+    "m_u": [2000, 0]
+  },
+  "sampling": {
+    "interior": 2200,
+    "boundary_outer": 2200,
+    "boundary_hole": 1100,
+    "error_mc": 30000,
+    "harmonic_interior": 2000,
+    "harmonic_boundary_outer": 600,
+    "harmonic_boundary_hole": 300,
+    "harmonic_verify_mc": 20000,
+    "lifting_interior": 2200,
+    "lifting_boundary_outer": 2200,
+    "lifting_boundary_hole": 1100
+  },
+  "features": {
+    "r_init": [5, 5]
+  },
+  "adapt": {
+    "steps": 4,
+    "lr": 0.03,
+    "ridge": 1e-12
+  },
+  "weights": {
+    "divergence": 1,
+    "curl": 1,
+    "normal": 10,
+    "circulation": 10,
+    "lifting_divergence": 1,
+    "lifting_normal": 10
+  },
+  "harmonic": {
+    "m": 200,
+    "seed": 1,
+    "steps": 4,
+    "lr": 0.03,
+    "ridge": 1e-12
+  },
+  "linear": {
+    "adapt_backend": "torch",
+    "final_backend": "torch",
+    "lifting_adapt_backend": "torch",
+    "lifting_final_backend": "torch"
+  },
+  "performance": {
+    "device": "cuda:1",
+    "torch_threads": 1
+  },
+  "chunking": {
+    "assembly_chunk_size": 2048,
+    "eval_chunk_size": 4096
+  },
+  "visualization": {
+    "enabled": true,
+    "grid_size": 181
+  },
+  "lifting": {
+    "steps": 4,
+    "lr": 0.03,
+    "ridge": 1e-12,
+    "tanh_r_init": [5, 5],
+    "log_r_init": [[1, 1], [1, 1], [1, 1]]
+  }
+}
