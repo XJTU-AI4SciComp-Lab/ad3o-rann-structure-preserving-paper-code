@@ -48,3 +48,15 @@ data/*.mat
 data/*.h5
 data/*.hdf5
 data/*.pkl
+
+# Generated experiment results
+/results/*
+!/results/README.md
+
+# Generated figures
+/figures/*
+!/figures/README.md
+
+# Model checkpoints
+*.pt
+*.pth
