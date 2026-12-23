@@ -13,5 +13,5 @@ python -m experiments.periodic_brinkman.reproduce_fig --device cuda:0
 python -m experiments.mhd_shell.reproduce_fig --device cuda:0 --variable B
 ```
 
-Each case writes one PNG per physical variable to `figures/<case>/`. See the [reproduction guide](../docs/reproduction.md#figure-outputs) for the paper panels and export options.
+Each case writes one PNG per physical variable to `figures/<case>/`. 
 
