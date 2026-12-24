@@ -1,7 +1,8 @@
 cff-version: 1.2.0
-message: "Please cite the accompanying manuscript and the version of the software you used."
+message: "Please cite both the accompanying manuscript and the archived software release."
 title: "AD3O-RaNN for Structure-Preserving PDE Approximation — Paper Code"
 type: software
+
 authors:
   - family-names: Wang
     given-names: Haixin
@@ -11,11 +12,13 @@ authors:
     given-names: Fei
     affiliation: "School of Mathematics and Statistics and State Key Laboratory of Multiphase Flow in Power Engineering, Xi'an Jiaotong University"
     email: "feiwang.xjtu@xjtu.edu.cn"
+
 license: BSD-3-Clause
-version: "1.0.0"
+version: "1.0.2"
+date-released: "2026-12-24"
+doi: "10.5281/zenodo.25594032"
 repository-code: "https://github.com/XJTU-AI4SciComp-Lab/ad3o-rann-structure-preserving-paper-code"
-# date-released:
-# doi:  (Zenodo version DOI)
+
 preferred-citation:
   type: unpublished
   title: "Cohomology-Aware Randomized Trial Spaces for Structure-Preserving PDE Approximation"
@@ -25,5 +28,3 @@ preferred-citation:
     - family-names: Wang
       given-names: Fei
   notes: "Manuscript, Xi'an Jiaotong University."
-  # url:
-  # doi:  (paper DOI)
