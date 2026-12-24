@@ -183,8 +183,6 @@ Wang, H., and Wang, F. (2026). *AD3O-RaNN for Structure-Preserving PDE Approxima
 
 Machine-readable citation metadata are provided in [`CITATION.cff`](CITATION.cff).
 
-Machine-readable citation metadata are provided in [`CITATION.cff`](CITATION.cff).
-
 ## License
 
 This project uses the BSD 3-Clause License. See [`LICENSE`](LICENSE).
