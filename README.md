@@ -12,16 +12,10 @@ It provides six numerical experiments on the role of harmonic components in stru
 - Authors — Haixin Wang and Fei Wang
 - Affiliation — Xi'an Jiaotong University
 - Publication status — Manuscript
-- Repository: https://github.com/XJTU-AI4SciComp-Lab/ad3o-rann-structure-preserving-paper-code
-
-<!--
-- Journal / preprint:
-- DOI / arXiv:
-- Corresponding author:
-- Code maintainer:
-- Zenodo DOI:
-- Release date:
--->
+- Repository — [GitHub](https://github.com/XJTU-AI4SciComp-Lab/ad3o-rann-structure-preserving-paper-code)
+- Software version — v1.0.2
+- Release date — December 24, 2026
+- Zenodo DOI — [10.5281/zenodo.25594032](https://doi.org/10.5281/zenodo.25594032)
 
 ## Method Summary
 
@@ -159,7 +153,9 @@ Table scripts write seed-level results and summary CSVs to [`results/`](results/
 
 ## Citation
 
-If you use this code, please cite the manuscript and identify the software version you used.
+If you use this code, please cite both the accompanying manuscript and the archived software release.
+
+### Manuscript
 
 ```bibtex
 @unpublished{wang_cohomology_rann,
@@ -168,6 +164,24 @@ If you use this code, please cite the manuscript and identify the software versi
   note   = {Manuscript, Xi'an Jiaotong University}
 }
 ```
+
+### Software
+
+Wang, H., and Wang, F. (2026). *AD3O-RaNN for Structure-Preserving PDE Approximation — Paper Code* (v1.0.2). Zenodo. https://doi.org/10.5281/zenodo.25594032
+
+```bibtex
+@software{wang_ad3o_rann_2026,
+  author    = {Wang, Haixin and Wang, Fei},
+  title     = {{AD3O-RaNN} for Structure-Preserving {PDE} Approximation --- Paper Code},
+  version   = {v1.0.2},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25594032},
+  url       = {https://doi.org/10.5281/zenodo.25594032}
+}
+```
+
+Machine-readable citation metadata are provided in [`CITATION.cff`](CITATION.cff).
 
 Machine-readable citation metadata are provided in [`CITATION.cff`](CITATION.cff).
 
