@@ -1,6 +1,6 @@
 # Cohomology-Aware Randomized Trial Spaces Paper Code
 
-<!-- Add the Zenodo badge here after the first public release. -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25594032.svg)](https://doi.org/10.5281/zenodo.25594032)
 
 This repository contains the paper code for **Cohomology-Aware Randomized Trial Spaces for Structure-Preserving PDE Approximation**.
 
